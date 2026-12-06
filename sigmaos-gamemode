@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# sigmaos-gamemode — Feral GameMode wrapper for SigmaOS.
+# Query/start/stop gamescope-style performance mode via gamemoded DBus.
+# Inspired by gamemode's own CLI and MangoHud integration.
+#
+# Commands:
+#   sigmaos-gamemode status     Is GameMode active? current state
+#   sigmaos-gamemode start      Request GameMode start (via dbus)
+#   sigmaos-gamemode stop       Request GameMode stop
+#   sigmaos-gamemode stats      gamemoded stats / recent requests
+#   sigmaos-gamemode run CMD    Run CMD inside GameMode session
+#   -h, --help                  Show this help
+#
+# Requires: gamemode (gamemoded + libgamemodeauto).
+# Exit code: 0 ok, 1 usage, 2 gamemode missing.
+
+set -u
+PROG="sigmaos-gamemode"
+DBUS_SEND="${SIGMAOS_DBUS_SEND:-dbus-send}"
+GAMEMODE="${SIGMAOS_GAMEMODE:-gamemoderun}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  status     GameMode active state
+  start      Request GameMode start (dbus)
+  stop       Request GameMode stop (dbus)
+  stats      gamemoded version + state
+  run CMD    Run command inside a GameMode session
+  -h, --help Show this help
+
+Games usually self-register; use 'run' to force-enable for any command.
+EOF
+}
+
+gamemode_active() {
+    "$DBUS_SEND" --print-reply --dest=org.freedesktop.DBus \
+        /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner \
+        string:org.freedesktop.games.indigo 2>/dev/null | grep -q 'boolean true'
+}
+
+cmd_status() {
+    command -v "$DBUS_SEND" >/dev/null || { echo "$PROG: dbus-send missing"; return 2; }
+    if gamemode_active; then
+        echo "GameMode: ACTIVE (org.freedesktop.games.indigo owned)"
+        pgrep -af gamemoded | head -3 | sed 's/^/  /'
+    else
+        echo "GameMode: inactive"
+        command -v gamemoded >/dev/null && pgrep -x gamemoded >/dev/null \
+            && echo "  (gamemoded running but no client connected)" || \
+            echo "  gamemoded not running"
+    fi
+}
+
+cmd_ctl() {
+    command -v "$DBUS_SEND" >/dev/null || { echo "$PROG: dbus-send missing"; return 2; }
+    local verb="$1"
+    case "$verb" in
+        start)
+            "$DBUS_SEND" --print-reply --dest=org.freedesktop.DBus \
+                /org/freedesktop/DBus org.freedesktop.DBus.StartServiceByName \
+                string:org.freedesktop.games.indigo uint32:0 2>/dev/null && \
+                echo "GameMode start requested" || echo "GameMode start failed"
+            ;;
+        stop)
+            gamemode_active && \
+                "$DBUS_SEND" --print-reply --dest=org.freedesktop.games.indigo \
+                    /org/freedesktop/games/indigo org.freedesktop.games.indigo.Deactivate 2>/dev/null && \
+                    echo "GameMode stop requested" || echo "GameMode not active"
+            ;;
+    esac
+}
+
+cmd_stats() {
+    command -v gamemoded >/dev/null || { echo "$PROG: gamemoded not installed"; return 2; }
+    gamemoded -t 2>/dev/null || gamemoded --version 2>/dev/null || pgrep -af gamemoded
+}
+
+cmd_run() {
+    [[ $# -eq 0 ]] && { echo "Usage: $PROG run CMD [ARGS]" >&2; return 1; }
+    command -v "$GAMEMODE" >/dev/null || {
+        echo "$PROG: gamemoderun not installed" >&2; return 2; }
+    exec "$GAMEMODE" "$@"
+}
+
+case "${1:-status}" in
+    status)   cmd_status ;;
+    start|stop) cmd_ctl "$1" ;;
+    stats)    cmd_stats ;;
+    run)      shift; cmd_run "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")       cmd_status ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac

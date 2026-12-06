@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-gamemode"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-gamemode"
+license = "GPL-3.0-or-later"
+description = "Feral GameMode wrapper — dbus status/start/stop, gamemoderun."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["performance_mode"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; status verified live (inactive)"
+next_milestone = ""
