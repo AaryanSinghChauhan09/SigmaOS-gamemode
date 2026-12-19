@@ -1,6 +1,6 @@
 ---
 name: sigmaos-gamemode-maintenance
-description: Maintain SigmaOS-gamemode (sigmaos): Feral GameMode wrapper — dbus status/start/stop, gamemoderun.
+description: "Maintain SigmaOS-gamemode (sigmaos): Feral GameMode wrapper — dbus status/start/stop, gamemoderun."
 ---
 
 # SigmaOS-gamemode Maintenance & Parity Skill
