@@ -2,8 +2,8 @@
 
 - **Description:** Feral GameMode wrapper — dbus status/start/stop, gamemoderun.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-gamemode`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-gamemode`
 - **Tests:** `tests/` present
 - **Provides:** `performance_mode`
 
@@ -28,10 +28,6 @@ bash -n clean; status verified live (inactive)
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-gamemode --help
 ```
 
@@ -43,7 +39,8 @@ bash -n clean; status verified live (inactive)
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-gamemode
+./sigmaos-gamemode
 ```
 
 ## Agent notes
