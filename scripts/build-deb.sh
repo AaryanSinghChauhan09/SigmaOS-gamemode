@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Feral GameMode wrapper — dbus status/start/stop, gamemoderun.
- Feral GameMode wrapper — dbus status/start/stop, gamemoderun.
+ SigmaOS component: Feral GameMode wrapper — dbus status/start/stop, gamemoderun.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
