@@ -1,0 +1,1 @@
+**SigmaOS-gamemode** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-gamemode) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-gamemode/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
