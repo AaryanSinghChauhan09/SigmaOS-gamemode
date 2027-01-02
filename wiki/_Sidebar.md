@@ -1,6 +1,7 @@
 ## SigmaOS-gamemode
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-gamemode — Development Plan
 - [gamemode_Wiki](gamemode_Wiki.md) — SigmaOS-gamemode Component Wiki
 
 ## Fleet
